@@ -1,0 +1,115 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="برنامه‌ریز">
+<title>برنامه‌ریز من</title>
+<meta name="claude:search" content="برنامه‌ریز فارسی با تقویم شمسی: برنامه‌ی روزانه و ماهانه، فهرست کارها، مطالعه‌ی زبان آلمانی و انگلیسی، حال روزانه، سلامتی و گزارش با نمودار.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#edf4f4;--card:#fff;--ink:#142b3b;--mute:#647a87;--line:#d3e2e4;--main:#17607a;--ok:#1f9d86;--no:#c2415b;--sun:#eaa53a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1d26;--card:#182b36;--ink:#e6f0f2;--mute:#8fa6b0;--line:#2a414e;--main:#3b9bb8}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1d26;--card:#182b36;--ink:#e6f0f2;--mute:#8fa6b0;--line:#2a414e;--main:#3b9bb8}
+*{box-sizing:border-box}button,label{touch-action:manipulation}label{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;text-align:center}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 Vazirmatn,Tahoma,sans-serif}
+#app{max-width:560px;margin:auto;padding:12px 12px 90px}
+h1{font-size:28px;margin:0 0 8px;color:var(--main)}h2{font-size:16px;margin:18px 0 6px}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+input,select{font-size:16px;min-width:0}
+.row{display:flex;gap:6px;align-items:center;margin:5px 0}.g{flex:1}
+.on{background:var(--main);color:#fff;border-color:var(--main)}
+.box{width:34px;height:34px;padding:0;flex:none}.box.on{background:var(--ok);border-color:var(--ok)}
+.done{text-decoration:line-through;color:var(--mute)}
+.card{background:var(--card);border-radius:16px;padding:10px 12px;margin:8px 0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal button{padding:4px 0;min-height:44px;line-height:1.3}.cal .sel{outline:3px solid var(--sun)}
+.cal small{display:block;font-size:10px}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}.chips button{min-width:36px;padding:2px}
+.chart{display:flex;align-items:flex-end;gap:2px;height:100px;border-bottom:1px solid var(--line)}
+.chart div{flex:1;background:var(--line);position:relative;min-height:1px}.chart i{position:absolute;bottom:0;left:0;right:0;background:var(--ok)}
+.pie{width:90px;height:90px;border-radius:50%;margin:6px auto}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;padding:3px 0;font-size:10px}nav span{display:block;font-size:19px}
+@media(min-width:800px){#app{max-width:900px;font-size:16px}nav{max-width:900px;margin:auto;border:1px solid var(--line);border-radius:16px 16px 0 0}nav button{font-size:13px}.cal button{min-height:64px}.chart{height:160px}}
+</style></head><body><div id="app">در حال بارگذاری…</div>
+<script>onerror=(m,u,l)=>{document.getElementById('app').insertAdjacentText('afterbegin','خطا: '+m+' (خط '+l+') ')}</script>
+<script>
+const MN='فروردین اردیبهشت خرداد تیر مرداد شهریور مهر آبان آذر دی بهمن اسفند'.split(' '),WD='ش ی د س چ پ ج'.split(' ');
+const MOOD=[['عالی','#f4b942'],['خوشحال','#f28ab2'],['آروم','#4bb3a4'],['معمولی','#9aa5b1'],['خسته','#8e7cc3'],['غمگین','#4a7fc1'],['عصبی','#d9534f'],['مضطرب','#e8833a']];
+const P=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'});
+const J=t=>{const o={};P.formatToParts(t).forEach(p=>o[p.type]=parseInt(p.value));return[o.year,o.month,o.day]};
+function G(y,m,d){const t=new Date(y+621,2,18,12);while(J(t)[1]!=1||J(t)[2]!=1)t.setDate(t.getDate()+1);t.setDate(t.getDate()+(m<7?(m-1)*31:186+(m-7)*30)+d-1);return t}
+const len=(y,m)=>m<7?31:m<12?30:J(G(y,12,30))[1]==12?30:29;
+const wd=t=>(t.getDay()+1)%7,fa=n=>Number(n).toLocaleString('fa-IR',{useGrouping:false});
+const num=s=>parseFloat(String(s).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace('٫','.').replace(/[,٬]/g,''))||0;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const now=J(new Date());let[y,m,d]=now,tab='day',lang='de',rep='day';
+let D={},col=null,T,dirty=new Set();try{D=JSON.parse(localStorage.plan||'{}')}catch(e){}
+const doc=k=>D[k]||(D[k]={}),key=(Y=y,M=m)=>'m'+Y+'_'+M,M=()=>doc(key()),g=()=>doc('g');
+function save(k){const o=doc(k);o.k=k;o.t=Date.now();dirty.add(k);try{localStorage.plan=JSON.stringify(D)}catch(e){}clearTimeout(T);T=setTimeout(flush,800)}
+async function flush(){if(!col)return;for(const k of[...dirty]){dirty.delete(k);try{await col.doc(k).set(D[k])}catch(e){dirty.add(k)}}}
+const habits=()=>g().hab||['ورزش','مدیتیشن','ویتامین‌ها'];
+const res=()=>g().res||[],rn=id=>(res().find(r=>r.id==id)||{n:'منبع حذف‌شده'}).n;
+const btn=(a,label,on,cls='')=>`<button data-a="${a}" class="${cls} ${on?'on':''}">${label}</button>`;
+const item=(a,done,text,rm)=>`<div class="row">${btn(a,done?'✓':'',done,'box')}<span class="g ${done?'done':''}">${text}</span>${rm?btn(rm,'×',0,'box'):''}</div>`;
+const inp=(id,ph,mode='text')=>`<input id="${id}" class="g" placeholder="${ph}" inputmode="${mode}">`;
+function list(k,title,money){const a=(k=='todo'?g():M())[k]||[];return`<div class="card"><h2>${title}</h2>${a.map((x,i)=>item(`tg:${k}:${i}`,x.done,esc(x.x)+(money?` — ${(x.a||0).toLocaleString('fa-IR')} تومان`:''),`rm:${k}:${i}`)).join('')}${money?`<b>جمع: ${a.reduce((s,x)=>s+(x.a||0),0).toLocaleString('fa-IR')} تومان</b>`:''}<div class="row">${inp('i_'+k,'مورد جدید')}${money?inp('a_'+k,'مبلغ','numeric'):''}${btn('add:'+k,'افزودن')}</div></div>`}
+function cal(fn){let h=WD.map(x=>`<b>${x}</b>`).join('')+'<i></i>'.repeat(wd(G(y,m,1)));for(let i=1;i<=len(y,m);i++){const[style,sub,a]=fn(i);h+=`<button data-a="${a||'sel:'+i}" class="${i==d?'sel':''}" style="${style}">${fa(i)}<small>${sub}</small></button>`}return`<div class="cal">${h}</div>`}
+const fill=c=>c?`background:${c};color:#fff`:'';
+const dayNav=()=>`<div class="row">${btn('day:-1','قبلی')}<b class="g" style="text-align:center">${G(y,m,d).toLocaleDateString('fa-IR-u-ca-persian',{weekday:'long',day:'numeric',month:'long'})}</b>${btn('day:1','بعدی')}</div>`;
+const V={
+day(){let h=dayNav();for(let i=8;i<24;i++){const c=M()[`c${d}_${i}`];h+=`<div class="row"><small style="width:46px">${fa(i)}–${fa(i+1)}</small><input class="g ${c?'done':''}" data-t="t${d}_${i}" value="${esc(M()[`t${d}_${i}`])}">${btn('h:'+i,c?'✓':'',c,'box')}</div>`}return h},
+month(){return`<h2>روزهای ${MN[m-1]}</h2>${cal(i=>[fill(M()['day'+i]&&'var(--ok)'),M()['day'+i]?'✓':'','md:'+i])}${list('inc','درآمد',1)}${list('home','خرید خونه',1)}${list('beauty','خرج قر و فر',1)}${list('pod','پادکست‌هایی که می‌شنوم')}${list('book','کتاب‌هایی که می‌خونم')}${list('new','کارهای جدید')}${list('learn','چیزهای جدیدی که یاد می‌گیرم')}`},
+todo(){return list('todo','تو دو لیست')},
+lang(){const rs=res().filter(r=>r.l==lang),pl=M()['l'+d]||[],ids=rs.map(r=>r.id);
+return`<div class="row">${btn('lang:de','آلمانی',lang=='de','g')}${btn('lang:en','انگلیسی',lang=='en','g')}</div>${cal(i=>{const a=(M()['l'+i]||[]).filter(x=>x.l==lang);return[fill(a.length&&(a.every(x=>x.done)?'var(--ok)':'var(--main)')),a.length?fa(a.reduce((s,x)=>s+x.h,0))+'س':'']})}
+<div class="card">${dayNav()}${pl.map((x,i)=>x.l==lang?item('tgp:'+i,x.done,esc(rn(x.r))+' — '+fa(x.h)+' ساعت','rmp:'+i):'').join('')}${ids.length?`<div class="row"><select id="pr" class="g">${rs.map(r=>`<option value="${r.id}">${esc(r.n)}</option>`).join('')}</select><input id="ph" style="width:70px" placeholder="ساعت" inputmode="decimal">${btn('plan','افزودن')}</div>`:'اول یه منبع اضافه کن.'}</div>
+<h2>منابع (روی شماره‌ی درسِ خونده‌شده بزن)</h2>${rs.map(r=>resCard(r,1)).join('')}<div class="row">${inp('rname','اسم منبع')}<input id="runits" style="width:80px" placeholder="تعداد درس" inputmode="numeric">${btn('res','افزودن')}</div>`},
+mood(){const c=M(),n=MOOD.map((x,j)=>Array.from({length:len(y,m)},(_,i)=>c['mo'+(i+1)]).filter(v=>v===j).length);
+return`${cal(i=>[fill((MOOD[c['mo'+i]]||[])[1]),c['pe'+i]?'🩸':''])}<div class="card">${dayNav()}<div class="chips">${MOOD.map((x,j)=>`<button data-a="mood:${j}" style="border:3px solid ${x[1]};${c['mo'+d]===j?fill(x[1]):''}">${x[0]} ${n[j]?fa(n[j]):''}</button>`).join('')}</div><div class="row">${btn('per','🩸 این روز پریودم',c['pe'+d],'g')}</div></div>`},
+health(){const h=habits();return`${cal(i=>{const k=h.filter(x=>(M()['hb'+i]||[]).includes(x)).length;return[k?`background:rgba(31,157,134,${k/h.length})`:'',k?fa(k):'']})}<div class="card">${dayNav()}${h.map((x,i)=>item('hab:'+i,(M()['hb'+d]||[]).includes(x),esc(x),'rmh:'+i)).join('')}<div class="row">${inp('hname','عادت یا ویتامین جدید')}${btn('addh','افزودن')}</div></div>`},
+report(){let days=[];if(rep=='day')days=[[y,m,d]];else if(rep=='week'){const s=G(y,m,d);s.setDate(s.getDate()-wd(s));for(let i=0;i<7;i++){days.push(J(s));s.setDate(s.getDate()+1)}}else for(let i=1;i<=len(y,m);i++)days.push([y,m,i]);
+let t=days.flatMap(tasks);if(rep=='month')['home','beauty','pod','book','new','learn'].forEach(k=>(M()[k]||[]).forEach(x=>t.push([x.x,x.done])));
+const yes=t.filter(x=>x[1]),no=t.filter(x=>!x[1]),p=t.length?Math.round(yes.length/t.length*100):0;
+const ul=a=>a.map(x=>`<div>• ${esc(x[0])}</div>`).join('')||'موردی نیست';
+let h=`<div class="row">${[['day','روزانه'],['week','هفتگی'],['month','ماهانه']].map(x=>btn('rep:'+x[0],x[1],rep==x[0],'g')).join('')}</div>${dayNav()}<div class="card"><h1>${fa(p)}٪ انجام شده</h1><div class="bar"><i style="width:${p}%"></i></div><h2>✅ تموم‌شده (${fa(yes.length)})</h2>${ul(yes)}<h2>❌ انجام‌نشده (${fa(no.length)})</h2>${ul(no)}</div>`;
+if(rep=='month')h+=`<div class="card">روزهای تیک‌خورده: ${fa(days.filter(x=>M()['day'+x[2]]).length)} از ${fa(days.length)}</div>`;
+return h+langReport(days)+`<div class="card"><h2>پشتیبان اطلاعات</h2><div class="row">${btn('bk','ذخیره‌ی پشتیبان',0,'g')}<label class="g">برگرداندن پشتیبان<input type="file" id="rs" hidden></label></div></div>`}
+};
+function resCard(r,edit){const n=Object.keys(r.p||{}).length,p=Math.round(n/r.u*100);let c='';for(let i=1;i<=r.u;i++)c+=`<button ${edit?`data-a="les:${r.id}:${i}"`:''} class="${r.p?.[i]?'on':''}">${fa(i)}</button>`;return`<div class="card"><div class="row"><b class="g">${esc(r.n)}</b>${fa(p)}٪ (${fa(n)} از ${fa(r.u)})${edit?btn('rmr:'+r.id,'×'):''}</div><div class="bar"><i style="width:${p}%"></i></div><div class="chips" style="margin-top:6px">${c}</div></div>`}
+function langReport(days){return['de','en'].map(l=>{const per=days.map(([Y,Mo,i])=>{const a=(doc(key(Y,Mo))['l'+i]||[]).filter(x=>x.l==l);return{i,plan:a.reduce((s,x)=>s+x.h,0),done:a.reduce((s,x)=>s+(x.done?x.h:0),0)}});
+const P0=per.reduce((s,x)=>s+x.plan,0),Dn=per.reduce((s,x)=>s+x.done,0),p=P0?Math.round(Dn/P0*100):0,max=Math.max(1,...per.map(x=>x.plan));
+const names=f=>per.filter(f).map(x=>fa(x.i)).join('، ')||'—';
+return`<div class="card"><h2>${l=='de'?'آلمانی':'انگلیسی'}</h2><div class="pie" style="background:conic-gradient(var(--ok) ${p}%,var(--line) 0)"></div>${fa(p)}٪ برنامه: ${fa(Dn)} از ${fa(P0)} ساعت<div class="chart" dir="rtl">${per.map(x=>`<div style="height:${x.plan/max*100}%"><i style="height:${x.plan?x.done/x.plan*100:0}%"></i></div>`).join('')}</div><small>ستون‌ها به ترتیب روز؛ خاکستری برنامه، سبز خونده‌شده</small><div>✅ روزهای خوندن: ${names(x=>x.done)}</div><div>❌ روزهای بدون مطالعه: ${names(x=>!x.done&&G(...days.find(z=>z[2]==x.i))<=new Date())}</div></div>${res().filter(r=>r.l==l).map(r=>resCard(r)).join('')}`}).join('')}
+function tasks([Y,Mo,i]){const c=doc(key(Y,Mo)),a=[],pre=fa(i)+' '+MN[Mo-1]+': ';
+for(let h=8;h<24;h++)if(c[`t${i}_${h}`]||c[`c${i}_${h}`])a.push([pre+fa(h)+':۰۰ '+(c[`t${i}_${h}`]||''),c[`c${i}_${h}`]]);
+(c['l'+i]||[]).forEach(x=>a.push([pre+rn(x.r)+' '+fa(x.h)+' ساعت',x.done]));
+(g().todo||[]).filter(x=>x.d==[Y,Mo,i].join('_')).forEach(x=>a.push([pre+x.x,x.done]));
+if(c['hb'+i]?.length||[Y,Mo,i]+''==now+'')habits().forEach(x=>a.push([pre+x,(c['hb'+i]||[]).includes(x)]));return a}
+function render(){const tabs=[['day','🕗','روزانه'],['month','🗓️','ماهانه'],['todo','☑️','کارها'],['lang','📚','زبان'],['mood','🎨','حال'],['health','🌿','سلامتی'],['report','📊','گزارش']];
+app.innerHTML=`<div class="row"><select id="ms" class="g">${MN.map((x,i)=>`<option value="${i+1}" ${i+1==m?'selected':''}>${x}</option>`).join('')}</select>${btn('yr:-1','‹')}<b>${fa(y)}</b>${btn('yr:1','›')}${btn('today','امروز')}</div>${V[tab]()}<nav>${tabs.map(x=>btn('tab:'+x[0],`<span>${x[1]}</span>${x[2]}`,tab==x[0])).join('')}</nav>`}
+function backup(){const f=new File([JSON.stringify(D)],'planner-backup.txt',{type:'text/plain'});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(()=>{});else{const l=document.createElement('a');l.href=URL.createObjectURL(f);l.download=f.name;l.click()}}
+document.addEventListener('change',async e=>{if(e.target.id!='rs'||!e.target.files[0])return;try{const t=await e.target.files[0].text(),v=JSON.parse(t);if(!v||typeof v!='object'||!Object.keys(v).every(k=>k=='g'||/^m\d+_\d+$/.test(k)))throw 0;if(!confirm('اطلاعات فعلی با این پشتیبان جایگزین شود؟'))return;D=v;localStorage.plan=t;render();alert('پشتیبان برگشت.')}catch(x){alert('این فایل پشتیبانِ برنامه نیست.')}});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.tagName=='INPUT'&&!e.target.dataset.t)e.target.parentElement.querySelector('[data-a]')?.click()});
+const val=id=>document.getElementById(id).value.trim();
+document.addEventListener('input',e=>{const k=e.target.dataset.t;if(k){M()[k]=e.target.value;save(key())}});
+document.addEventListener('change',e=>{if(e.target.id=='ms'){m=+e.target.value;d=Math.min(d,len(y,m));render()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const[a,p,q]=b.dataset.a.split(':'),c=M(),o=g();let k=null;
+const flip=(obj,f)=>{obj[f]=obj[f]?0:1;k=key()};
+if(a=='bk'){backup();return}if(a=='tab'){tab=p;scrollTo(0,0)}else if(a=='lang')lang=p;else if(a=='rep')rep=p;else if(a=='sel')d=+p;else if(a=='today')[y,m,d]=now;
+else if(a=='yr'){y+=+p;d=Math.min(d,len(y,m))}else if(a=='day'){const t=G(y,m,d);t.setDate(t.getDate()+ +p);[y,m,d]=J(t)}
+else if(a=='h')flip(c,`c${d}_${p}`);else if(a=='md'){d=+p;flip(c,'day'+p)}else if(a=='per')flip(c,'pe'+d);
+else if(a=='mood'){c['mo'+d]=c['mo'+d]===+p?null:+p;k=key()}
+else if(a=='add'||a=='tg'||a=='rm'){const s=p=='todo'?o:c,l=s[p]||(s[p]=[]);if(a=='add'){const x=val('i_'+p);if(!x)return;const am=document.getElementById('a_'+p);l.push({x,a:am?num(am.value):0,done:0,d:[y,m,d].join('_')})}else if(a=='tg')l[q].done^=1;else l.splice(q,1);k=p=='todo'?'g':key()}
+else if(a=='res'){const n=val('rname');if(!n)return;o.res=[...res(),{id:'r'+Date.now(),l:lang,n,u:Math.min(300,Math.max(1,Math.round(num(val('runits')))||10)),p:{}}];k='g'}
+else if(a=='les'){const r=res().find(r=>r.id==p);if(r.p[q])delete r.p[q];else r.p[q]=1;k='g'}
+else if(a=='rmr'){o.res=res().filter(r=>r.id!=p);k='g'}
+else if(a=='plan'){const h=num(val('ph'));if(!h)return;(c['l'+d]||(c['l'+d]=[])).push({r:val('pr'),l:lang,h,done:0});k=key()}
+else if(a=='tgp'){c['l'+d][p].done^=1;k=key()}else if(a=='rmp'){c['l'+d].splice(p,1);k=key()}
+else if(a=='hab'){const n=habits()[p],l=c['hb'+d]||[];c['hb'+d]=l.includes(n)?l.filter(x=>x!=n):[...l,n];k=key()}
+else if(a=='addh'){const n=val('hname');if(!n)return;o.hab=[...habits(),n];k='g'}
+else if(a=='rmh'){o.hab=habits().filter((_,i)=>i!=p);k='g'}
+if(k)save(k);render()});
+(async()=>{let shown=false;const show=()=>{shown=true;render()},wait=setTimeout(show,2000);
+try{const user=await claude.use('user'),db=await claude.use('db');if(user&&db){const c=db.collection('data/users/'+await user.id()),s=await c.get();s.docs.forEach(x=>{const v=JSON.parse(JSON.stringify(x.data())),k=v.k,l=D[k];if(!l||l.t<v.t)D[k]=v;else if(dirty.has(k))D[k]={...v,...l}});col=c;flush()}}catch(e){}
+clearTimeout(wait);show()})();
+</script></body></html>
